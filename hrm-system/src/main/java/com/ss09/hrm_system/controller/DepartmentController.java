@@ -1,5 +1,6 @@
 package com.ss09.hrm_system.controller;
 
+import com.ss09.hrm_system.dto.ApiResponse;
 import com.ss09.hrm_system.dto.DepartmentDTO;
 import com.ss09.hrm_system.entity.Department;
 import com.ss09.hrm_system.repository.DepartmentRepository;
@@ -23,6 +24,13 @@ public class DepartmentController {
         department.setDescription(dto.getDescription());
 
         Department savedDepartment = departmentRepository.save(department);
+
+        ApiResponse<Department> response = new ApiResponse<>(
+                "SUCCESS",
+                "Tạo phòng ban thành công",
+                savedDepartment
+        );
+
         return new ResponseEntity<>(savedDepartment, HttpStatus.CREATED);
     }
 }
